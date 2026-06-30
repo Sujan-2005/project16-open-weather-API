@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Weather Checker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Weather Checker ☁️</h1>
+    <form action="/weather" method="POST">
+      <input name="city" placeholder="Enter city (e.g. Mumbai)" required>
+      <button type="submit">Check</button>
+    </form>
+
+    <% if (error) { %>
+      <div class="error"><%= error %></div>
+    <% } %>
+
+    <% if (weather) { %>
+      <div class="card">
+        <h2><%= weather.city %> <% if (weather.country) { %> (<%= weather.country %>) <% } %></h2>
+        <p>Temperature: <strong><%= weather.temp %>°C</strong></p>
+        <p>Feels like: <%= weather.feels_like %>°C</p>
+        <p>Condition: <%= weather.description %></p>
+        <p>Wind speed: <%= weather.wind %> m/s</p>
+
+        <% if (weather.forecast) { %>
+          <h3>Daily forecast (sample):</h3>
+          <ul>
+            <% weather.forecast.daily.slice(0,4).forEach(d => { %>
+              <li>
+                <%= new Date(d.dt * 1000).toLocaleDateString() %> -
+                <%= d.temp.day %>°C - <%= d.weather[0].description %>
+              </li>
+            <% }) %>
+          </ul>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>
